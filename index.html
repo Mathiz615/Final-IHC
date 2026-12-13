@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MercadoVeci - Tienda de Mercado en Línea</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="phone-frame" id="phoneFrame">
+    <!-- Barra superior + Selector de Perfil/Vista (30% Verde) -->
+    <header class="top-bar">
+      <div class="brand">
+        <span>🛒</span>
+        <span class="brand-name">MercadoVeci</span>
+      </div>
+      <div class="role-switcher" aria-label="Cambiar tipo de usuario">
+        <button class="role-btn active" data-target="1" onclick="switchScreen(1)">Clientes</button>
+        <button class="role-btn" data-target="2" onclick="switchScreen(2)">Vendedores</button>
+        <button class="role-btn" data-target="3" onclick="switchScreen(3)">Compra Fácil</button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 1: CLIENTES HABITUALES                           -->
+    <!-- ========================================================= -->
+    <section id="screen-1" class="screen active" aria-label="Clientes habituales">
+      
+      <!-- Sub-vista 1A: BUSCAR (Puestos abiertos y cerrados) -->
+      <div id="c-tab-buscar" class="client-subview active">
+        <h1 class="screen-title">Puestos y Bodegas Hoy</h1>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Busca papa blanca, arroz, huevos..." autocomplete="off">
+          <ul id="autocompleteList" class="autocomplete-list"></ul>
+        </div>
+
+        <div class="filters-row">
+          <button class="chip active-chip" onclick="filterStores('todos', this)">Todos (3)</button>
+          <button class="chip" onclick="filterStores('abierto', this)">🟢 Abiertos ahora</button>
+          <button class="chip" onclick="filterStores('cerrado', this)">🔴 Cerrados</button>
+        </div>
+
+        <!-- Tarjeta Puesto 1: Abierto -->
+        <article class="store-card" data-status="abierto">
+          <div class="store-top">
+            <h2>Bodega Don Tito</h2>
+            <span class="status-pill open">🟢 Abierto</span>
+          </div>
+          <p class="schedule-info">🕒 Abre: <strong>07:00</strong> • Cierra: <strong>21:30</strong></p>
+          <p class="schedule-info">📅 Atiende: <strong>Lunes a Domingo</strong> (a 250 m)</p>
+          <div class="alert-red" role="alert">
+            <span>⚠️</span>
+            <span>Quedan pocas unidades de leche fresca</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="showToast('✅ Pedido rápido confirmado en Bodega Don Tito')">Confirmar pedido rápido</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta Puesto 2: Cerrado -->
+        <article class="store-card store-closed" data-status="cerrado">
+          <div class="store-top">
+            <h2>Puesto Doña Rosa (Verduras)</h2>
+            <span class="status-pill closed">🔴 Cerrado</span>
+          </div>
+          <p class="schedule-info">🕒 Abre: <strong>06:30</strong> • Cierra: <strong>18:00</strong></p>
+          <p class="schedule-info">📅 Atiende: <strong>Martes a Domingo</strong> (Lunes cerrado)</p>
+          <div class="alert-red" role="alert">
+            <span>⛔</span>
+            <span>Puesto cerrado en este horario</span>
+          </div>
+          <button class="btn-locked full-width" disabled>Abre mañana a las 06:30</button>
+        </article>
+
+        <!-- Tarjeta Puesto 3: Abierto -->
+        <article class="store-card" data-status="abierto">
+          <div class="store-top">
+            <h2>Abarrotes El Casero</h2>
+            <span class="status-pill open">🟢 Abierto</span>
+          </div>
+          <p class="schedule-info">🕒 Abre: <strong>08:00</strong> • Cierra: <strong>22:00</strong></p>
+          <p class="schedule-info">📅 Atiende: <strong>Lunes a Sábado</strong> (a 400 m)</p>
+          <button class="btn-outline full-width" onclick="showToast('📋 Mostrando 32 productos de Abarrotes El Casero')">Ver productos</button>
+        </article>
+      </div>
+
+      <!-- Sub-vista 1B: CATEGORÍAS -->
+      <div id="c-tab-categorias" class="client-subview">
+        <h1 class="screen-title">Categorías de Productos</h1>
+        <div class="cat-grid">
+          <button class="cat-card" onclick="showToast('🥔 Filtrando: Frutas y Verduras')">
+            <span class="cat-emoji">🥦</span>
+            <strong>Frutas y Verduras</strong>
+            <span>24 productos</span>
+          </button>
+          <button class="cat-card" onclick="showToast('🍚 Filtrando: Abarrotes')">
+            <span class="cat-emoji">🌾</span>
+            <strong>Abarrotes</strong>
+            <span>40 productos</span>
+          </button>
+          <button class="cat-card" onclick="showToast('🥛 Filtrando: Lácteos y Huevos')">
+            <span class="cat-emoji">🥚</span>
+            <strong>Lácteos y Huevos</strong>
+            <span>15 productos</span>
+          </button>
+          <button class="cat-card" onclick="showToast('🥩 Filtrando: Carnes y Pollo')">
+            <span class="cat-emoji">🍗</span>
+            <strong>Carnes y Pollo</strong>
+            <span>12 productos</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-vista 1C: SEGUIMIENTO -->
+      <div id="c-tab-seguimiento" class="client-subview">
+        <h1 class="screen-title">Seguimiento de tu Pedido</h1>
+        <div class="card-box">
+          <div class="store-top">
+            <h2>Pedido #104 - Bodega Don Tito</h2>
+            <span class="status-pill open">En camino</span>
+          </div>
+          <p class="schedule-info">🕒 Hora de pedido: <strong>19:40</strong> • Llega aprox: <strong>20:05</strong></p>
+          <div class="timeline">
+            <div class="tl-step done">✔️ Pedido confirmado</div>
+            <div class="tl-step done">✔️ Empacando en puesto</div>
+            <div class="tl-step current">🛵 Repartidor en camino (a 2 cuadras)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-vista 1D: PERFIL -->
+      <div id="c-tab-perfil" class="client-subview">
+        <h1 class="screen-title">Mi Perfil</h1>
+        <div class="card-box">
+          <h2>Carla Quispe</h2>
+          <p class="schedule-info">📍 Dirección: Jr. Los Álamos 342, Surco</p>
+          <p class="schedule-info">📱 Teléfono: 987 654 321</p>
+          <p class="schedule-info">⭐ Cliente habitual (14 pedidos este mes)</p>
+          <button class="btn-outline full-width" onclick="showToast('📍 Dirección actualizada')">Editar dirección</button>
+        </div>
+      </div>
+
+      <!-- Menú inferior exclusivo de Clientes (4 opciones: Buscar, Categoría, Seguimiento, Perfil) -->
+      <nav class="client-bottom-nav" aria-label="Menú de cliente">
+        <button class="c-nav-item active" data-ctab="buscar" onclick="switchClientTab('buscar')">
+          <span>🔍</span>
+          <span>Buscar</span>
+        </button>
+        <button class="c-nav-item" data-ctab="categorias" onclick="switchClientTab('categorias')">
+          <span>📂</span>
+          <span>Categoría</span>
+        </button>
+        <button class="c-nav-item" data-ctab="seguimiento" onclick="switchClientTab('seguimiento')">
+          <span>🛵</span>
+          <span>Seguimiento</span>
+        </button>
+        <button class="c-nav-item" data-ctab="perfil" onclick="switchClientTab('perfil')">
+          <span>👤</span>
+          <span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 2: VENDEDORES DEL MERCADO                        -->
+    <!-- ========================================================= -->
+    <section id="screen-2" class="screen" aria-label="Vendedores del mercado">
+      <div class="screen-scroll">
+        <h1 class="screen-title">Panel de Vendedores del Mercado</h1>
+
+        <!-- Disponibilidad del producto -->
+        <div class="card-box">
+          <h2>Disponibilidad del producto</h2>
+          <div class="stock-item">
+            <span>Papas Yungay</span>
+            <button class="stock-toggle in-stock" onclick="toggleStock(this)">En stock</button>
+          </div>
+          <div class="stock-item">
+            <span>Palta fuerte</span>
+            <button class="stock-toggle out-stock" onclick="toggleStock(this)">Agotado</button>
+          </div>
+        </div>
+
+        <!-- Seguimiento del producto -->
+        <div class="card-box">
+          <h2>Seguimiento del producto</h2>
+          <p class="schedule-info">Pedido #104 • Carla Quispe • 19:40</p>
+          <div class="status-steps">
+            <button class="step-btn active-step" onclick="setStep(this)">Recibido</button>
+            <button class="step-btn" onclick="setStep(this)">Preparando</button>
+            <button class="step-btn" onclick="setStep(this)">En reparto</button>
+          </div>
+        </div>
+
+        <!-- Chat con mensaje de voz -->
+        <div class="card-box">
+          <h2>Chat con clientes</h2>
+          <div id="voiceChatLog" class="chat-log">
+            <div class="msg-in">Carla: ¿Tiene papa amarilla o blanca?</div>
+          </div>
+          <button class="btn-primary full-width" onclick="sendVoiceMsg()">🎙️ Grabar mensaje de voz</button>
+        </div>
+
+        <!-- Tabla comparativa de 3 opciones de reparto -->
+        <div class="card-box">
+          <h2>Comparar opciones de reparto</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Moto Express Local</th>
+                  <th>Triciclo Vecinal</th>
+                  <th>Envío Programado Mañana</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>S/ 5.00</strong><br>20 min</td>
+                  <td><strong>S/ 3.00</strong><br>45 min</td>
+                  <td><strong>S/ 0.00</strong><br>08:00</td>
+                </tr>
+                <tr>
+                  <td><button class="btn-primary btn-sm" onclick="showToast('🏍️ Moto Express asignada')">Elegir Moto</button></td>
+                  <td><button class="btn-primary btn-sm" onclick="showToast('🚲 Triciclo Vecinal asignado')">Elegir Triciclo</button></td>
+                  <td><button class="btn-locked btn-sm" disabled>Bloqueado: supera el límite de 15 kg de peso</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 3: CLIENTES CON POCA EXPERIENCIA TECNOLÓGICA     -->
+    <!-- ========================================================= -->
+    <section id="screen-3" class="screen" aria-label="Compra fácil">
+      <div class="screen-scroll">
+        <div class="easy-header">
+          <h1 class="screen-title">Mi Compra Fácil</h1>
+          <span class="step-badge">Paso 2 de 3</span>
+        </div>
+
+        <!-- Botones de accesibilidad -->
+        <div class="a11y-toolbar">
+          <button class="a11y-btn" onclick="toggleLargeText()">A+ Letra</button>
+          <button class="a11y-btn" onclick="toggleContrast()">◐ Contraste</button>
+          <button class="a11y-btn" onclick="readAloud()">🔊 Escuchar</button>
+        </div>
+
+        <!-- Tarjeta de Compra Realizada (Clic para ver detalles, editar o confirmar) -->
+        <div class="easy-card purchase-summary-card" id="purchaseCard" onclick="togglePurchaseDetails()">
+          <div class="summary-header">
+            <div>
+              <span class="summary-tag">🧾 Compra realizada • Toca para ver detalles</span>
+              <h2 id="summaryMainTitle">Pedido #104 - Total: S/ 16.00</h2>
+              <p class="schedule-info">Bodega Don Tito • 3 productos</p>
+            </div>
+            <span id="expandIcon" class="expand-icon">▼</span>
+          </div>
+
+          <!-- Detalles desplegables al dar clic -->
+          <div id="purchaseDetails" class="purchase-details hidden" onclick="event.stopPropagation()">
+            <hr class="divider">
+            <ul class="detail-list">
+              <li class="detail-item">
+                <span id="itemOrangeText">• 2 kg de naranja de jugo — <strong>S/ 7.00</strong></span>
+                <button class="btn-small-edit" onclick="editOrangeQty()">Editar</button>
+              </li>
+              <li class="detail-item">
+                <span>• 1 kg de arroz costeño — <strong>S/ 4.50</strong></span>
+              </li>
+              <li class="detail-item">
+                <span>• 1 L leche fresca — <strong>S/ 4.50</strong></span>
+              </li>
+            </ul>
+
+            <div class="easy-card-btns">
+              <button class="btn-outline big-btn" onclick="editOrangeQty()">✏️ Editar compra</button>
+              <button class="btn-primary big-btn" onclick="confirmPurchaseCard()">✔️ Confirmar compra</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aviso en rojo -->
+        <div class="alert-red" role="alert">
+          <span>⚠️</span>
+          <span>Revisa el monto total antes de continuar</span>
+        </div>
+
+        <!-- Botón Hablar con confirmación previa -->
+        <button class="btn-voice big-btn full-width" onclick="startVoiceConfirm()">🎤 Hablar para confirmar pedido</button>
+        <div id="voiceConfirmBox" class="confirm-box hidden">
+          <p><strong>Escuché:</strong> "Confirmar mi compra en Bodega Don Tito"</p>
+          <p>¿Deseas guardar este pedido ahora?</p>
+          <div class="easy-card-btns">
+            <button class="btn-primary big-btn" onclick="saveVoiceOrder()">Sí, guardar</button>
+            <button class="btn-outline big-btn" onclick="cancelVoiceOrder()">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- Libro de reclamaciones -->
+        <div class="easy-card complaint-box">
+          <h2>📖 Libro de reclamaciones</h2>
+          <textarea id="complaintInput" rows="2" placeholder="Escribe aquí si hubo algún problema con tu pedido..."></textarea>
+          <button class="btn-outline big-btn full-width" onclick="sendComplaint()">Registrar reclamo</button>
+        </div>
+
+        <!-- Botón volver -->
+        <button class="btn-outline big-btn full-width" onclick="switchScreen(1)">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- Notificación flotante -->
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
